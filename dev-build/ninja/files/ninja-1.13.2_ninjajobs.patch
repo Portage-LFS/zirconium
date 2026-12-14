@@ -1,0 +1,15 @@
+diff -Naur a/src/ninja.cc b/src/ninja.cc
+--- a/src/ninja.cc	2025-11-20 08:26:20.000000000 -0800
++++ b/src/ninja.cc	2026-12-02 20:16:27.951661413 -0700
+@@ -252,6 +252,11 @@
+ 
+ /// Choose a default value for the -j (parallelism) flag.
+ int GuessParallelism() {
++  int   j = 0;
++  char* jobs = getenv( "NINJAJOBS" );
++  if ( jobs != NULL ) j = atoi( jobs );
++  if ( j > 0 ) return j;
++
+   switch (int processors = GetProcessorCount()) {
+   case 0:
+   case 1:
